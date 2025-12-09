@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manpuku - Marina</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+          :root {
+            --primary-color: #D95204;
+            --secondary-color: #F27405;
+            --accent-color: #F2A444;
+            --dark-color: #B74A03;
+            --light-color: #FFF9F0;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h4 {
+            color: rgb(189, 97, 44);
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo h3 {
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .desktop-nav {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav-link:hover {
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            background-color: var(--dark-color);
+            padding: 15px 0;
+        }
+        
+        .mobile-nav .nav-link {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+        }
+        
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+            max-width: 800px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+        
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-image-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .menu-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .menu-card:hover .menu-image {
+            transform: scale(1.05);
+        }
+        
+        .menu-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .menu-content {
+            padding: 20px;
+        }
+        
+        .menu-content h3 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .menu-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .menu-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .menu-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .menu-btn:hover {
+            background-color: var(--dark-color);
+        }
+        
+        /* Suppliers Section */
+        .suppliers-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .suppliers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .supplier-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .supplier-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .supplier-content {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .supplier-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .supplier-info h4 {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .supplier-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .supplier-info p {
+            color: var(--text-light);
+        }
+        
+        .quality-box {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .quality-title {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        
+        .quality-box p {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .footer-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        
+        .footer-icon {
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .closed-day {
+            color: #ff6b6b;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-nav.active {
+                display: flex;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .suppliers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .supplier-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #F2A444;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            color: #B74A03;
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: #666666;
+        }
+        
+        .error-message {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .disponibilidade-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        .disponivel {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .indisponivel {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        .esgotado {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="scrollToSection('hero')">
+                    <h3>𝙼𝚊𝚗𝚙𝚞𝚔𝚞 - 𝚛𝚎𝚜𝚝𝚊𝚞𝚛𝚊𝚗𝚝𝚎 ⋆✴︎˚｡⋆</h3>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <button onclick="scrollToSection('hero')" class="nav-link">Início</button>
+                    <button onclick="scrollToSection('cardapio')" class="nav-link">Cardápio</button>
+                    <button onclick="scrollToSection('fornecedores')" class="nav-link">Fornecedores</button>
+                    <a href="/prato/lst" class="nav-link">Administrativo</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <span class="menu-icon" id="menuIcon">☰</span>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <nav class="mobile-nav" id="mobileNav">
+                <button onclick="scrollToSection('hero')" class="nav-link">Início</button>
+                <button onclick="scrollToSection('cardapio')" class="nav-link">Cardápio</button>
+                <button onclick="scrollToSection('fornecedores')" class="nav-link">Fornecedores</button>
+                <a href="/prato/lst" class="nav-link">Administrativo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <img src="https://images.unsplash.com/photo-1562560471-cb5b5f96c1ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJlc3RhdXJhbnQlMjBpbnRlcmlvcnxlbnwxfHx8fDE3NjQxMzg4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Interior do Restaurante" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>𝙼𝚊𝚗𝚙𝚞𝚔𝚞 - 𝚛𝚎𝚜𝚝𝚊𝚞𝚛𝚊𝚗𝚝𝚎 ⋆✴︎˚｡⋆</h1>
+            <p class="hero-subtitle">Sabores autênticos que aquecem o coração</p>
+        </div>
+    </section>
+
+    <!-- Menu Section - CORRIGIDA -->
+    <section id="cardapio" class="menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nosso Cardápio</h2>
+                <h4>Para pedir ligue (53) 999076543</h4>
+                <div class="divider"></div>
+                <p class="section-description">
+                    Explore nossa seleção de pratos autênticos, preparados com ingredientes frescos e técnicas tradicionais
+                </p>
+            </div>
+
+
+            <div id="menu-grid" class="menu-grid">
+                <% if (pratos && pratos.length > 0) { %>
+                    <% const pratosDisponiveis = pratos.filter(p => p.disponibilidade === 'Disponível'); %>
+
+                    <% if (pratosDisponiveis.length > 0) { %>
+                        <% pratosDisponiveis.forEach(function(prato) { %>
+                            <div class="menu-card">
+                                <div class="menu-image-wrapper">
+                                    <img src="<%= prato.foto || 'https://images.unsplash.com/photo-1697652974652-a2336106043b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJhbWVuJTIwYm93bHxlbnwxfHx8fDE3NjQyMDQ1ODR8MA&ixlib=rb-4.1.0&q=80&w=1080' %>" 
+                                         alt="<%= prato.nome_prato %>" 
+                                         class="menu-image"
+                                         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1697652974652-a2336106043b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJhbWVuJTIwYm93bHxlbnwxfHx8fDE3NjQyMDQ1ODR8MA&ixlib=rb-4.1.0&q=80&w=1080'">
+                                    <span class="menu-category"><%= prato.categoria %></span>
+                                </div>
+                                <div class="menu-content">
+                                    <h3>
+                                        <%= prato.nome_prato %>
+                                        <span class="disponibilidade-badge disponivel">DISPONÍVEL</span>
+                                    </h3>
+                                    <p><%= prato.descricao %></p>
+                                    <div class="menu-footer">
+                                        <span class="menu-price">R$ <%= parseFloat(prato.preco).toFixed(2).replace('.', ',') %></span>
+                                        <button class="menu-btn" onclick="favoritarPrato('<%= prato._id %>', '<%= prato.nome_prato %>')">❤️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <div class="empty-state">
+                            <i class="fas fa-clock"></i>
+                            <h3>Cardápio em manutenção</h3>
+                            <p>No momento, todos os nossos pratos estão em preparação. Volte em breve!</p>
+                            <p><small><i class="fas fa-info-circle"></i> Total de pratos cadastrados: <%= pratos.length %></small></p>
+                        </div>
+                    <% } %>
+                <% } else { %> 
+    
+                    <div class="empty-state">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Nenhum prato cadastrado ainda</h3>
+                        <p>Os pratos serão exibidos aqui assim que forem cadastrados na área administrativa.</p>
+                        <a href="/prato/add" style="margin-top: 20px; display: inline-block; background-color: #D95204; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">
+                        </a>
+                    </div>
+                <% } %>
+            </div>
+            
+    
+            <% if (pratos && pratos.length > 0) { %>
+                <div style="margin-top: 30px; padding: 15px; background-color: #f5f5f5; border-radius: 5px; font-size: 12px; color: #666;">
+                    <strong>Informações de Debug:</strong><br>
+                    Total de pratos no banco: <strong><%= pratos.length %></strong><br>
+                    Pratos disponíveis: <strong><%= pratos.filter(p => p.disponibilidade === 'Disponível').length %></strong><br>
+                    Última atualização: <%= new Date().toLocaleString() %>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+ 
+    <section id="fornecedores" class="suppliers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Fornecedores</h2>
+                <div class="divider"></div>
+                <p class="section-description">
+                    Trabalhamos apenas com os melhores fornecedores para garantir a qualidade excepcional dos nossos pratos
+                </p>
+            </div>
+
+            <div class="suppliers-grid">
+                <div class="supplier-card" style="border-left-color: #F27405;">
+                    <div class="supplier-content">
+                        <div class="supplier-icon" style="background-color: #F27405;">
+                            <span>🐟</span>
+                        </div>
+                        <div class="supplier-info">
+                            <h4>Pescados Oceano</h4>
+                            <span class="supplier-badge" style="background-color: #F27405;">Peixes e Frutos do Mar</span>
+                            <p>Fornecedor exclusivo de peixes frescos e frutos do mar premium, garantindo qualidade e frescor diário</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="supplier-card" style="border-left-color: #B74A03;">
+                    <div class="supplier-content">
+                        <div class="supplier-icon" style="background-color: #B74A03;">
+                            <span>🌿</span>
+                        </div>
+                        <div class="supplier-info">
+                            <h4>Hortifruti Orgânico Vale Verde</h4>
+                            <span class="supplier-badge" style="background-color: #B74A03;">Vegetais Orgânicos</span>
+                            <p>Vegetais orgânicos cultivados localmente, colhidos diariamente para máximo frescor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="supplier-card" style="border-left-color: #D95204;">
+                    <div class="supplier-content">
+                        <div class="supplier-icon" style="background-color: #D95204;">
+                            <span>📦</span>
+                        </div>
+                        <div class="supplier-info">
+                            <h4>Importadora Sakura</h4>
+                            <span class="supplier-badge" style="background-color: #D95204;">Produtos Importados</span>
+                            <p>Ingredientes autênticos importados diretamente do Japão, incluindo molhos, temperos e especiarias</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="supplier-card" style="border-left-color: #F2A444;">
+                    <div class="supplier-content">
+                        <div class="supplier-icon" style="background-color: #F2A444;">
+                            <span>🚚</span>
+                        </div>
+                        <div class="supplier-info">
+                            <h4>Distribuidora Arroz Premium</h4>
+                            <span class="supplier-badge" style="background-color: #F2A444;">Arroz e Grãos</span>
+                            <p>Arroz japonês de alta qualidade, ideal para sushi e pratos tradicionais</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quality-box">
+                <h3 class="quality-title">Compromisso com a Qualidade</h3>
+                <p>
+                    Todos os nossos fornecedores são cuidadosamente selecionados e auditados regularmente. 
+                    Priorizamos parcerias locais e sustentáveis, garantindo não apenas a qualidade dos 
+                    ingredientes, mas também o respeito ao meio ambiente e às comunidades produtoras.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4 class="footer-title">Contato</h4>
+                    <div class="footer-info">
+                        <div class="footer-item">
+                            <span class="footer-icon">📍</span>
+                            <p>Rua das Cerejeiras, 123 - Centro, São Paulo - SP</p>
+                        </div>
+                        <div class="footer-item">
+                            <span class="footer-icon">📞</span>
+                            <p>(11) 3456-7890</p>
+                        </div>
+                        <div class="footer-item">
+                            <span class="footer-icon">✉️</span>
+                            <p>contato@manpuku.com.br</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-title">Horário de Funcionamento</h4>
+                    <div class="footer-info">
+                        <div class="footer-item">
+                            <span class="footer-icon">🕒</span>
+                            <div>
+                                <p>Terça a Sexta: 11:30 - 15:00 / 18:00 - 23:00</p>
+                                <p>Sábado e Domingo: 12:00 - 23:00</p>
+                                <p class="closed-day">Segunda-feira: Fechado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-title">Sobre</h4>
+                    <p class="footer-text">
+                        O Manpuku é mais que um restaurante - é uma experiência culinária que celebra 
+                        a autêntica cozinha japonesa com ingredientes frescos e técnicas tradicionais.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 Manpuku - Restaurante ⋆✴︎˚｡⋆ Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+            if (window.innerWidth <= 768) {
+                toggleMenu();
+            }
+        }
+
+        function toggleMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            const menuIcon = document.getElementById('menuIcon');
+            
+            mobileNav.classList.toggle('active');
+            
+        
+            if (menuIcon.textContent === '☰') {
+                menuIcon.textContent = '✕';
+            } else {
+                menuIcon.textContent = '☰';
+            }
+        }
+
+        function favoritarPrato(id, nome) {
+            try {
+    
+                let favoritos = JSON.parse(localStorage.getItem('manpuku_favoritos')) || [];
+                
+
+                const index = favoritos.findIndex(fav => fav.id === id);
+                
+                if (index === -1) {
+    
+                    favoritos.push({ id: id, nome: nome, data: new Date().toISOString() });
+                    localStorage.setItem('manpuku_favoritos', JSON.stringify(favoritos));
+                    alert(`"${nome}" foi adicionado aos favoritos! ❤️`);
+                } else {
+                    // Remover dos favoritos
+                    favoritos.splice(index, 1);
+                    localStorage.setItem('manpuku_favoritos', JSON.stringify(favoritos));
+                    alert(`"${nome}" foi removido dos favoritos.`);
+                }
+           
+                atualizarBotaoFavorito(id);
+                
+            } catch (error) {
+                console.error('Erro ao favoritar prato:', error);
+                alert('Erro ao favoritar prato. Tente novamente.');
+            }
+        }
+
+        function atualizarBotaoFavorito(id) {
+            const favoritos = JSON.parse(localStorage.getItem('manpuku_favoritos')) || [];
+            const estaFavoritado = favoritos.some(fav => fav.id === id);
+            
+            const botao = document.querySelector(`button[onclick*="${id}"]`);
+            if (botao) {
+                if (estaFavoritado) {
+                    botao.innerHTML = '❤️ Favorito';
+                    botao.style.backgroundColor = '#B74A03';
+                } else {
+                    botao.innerHTML = '❤️';
+                    botao.style.backgroundColor = '#D95204';
+                }
+            }
+        }
+
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                const mobileNav = document.getElementById('mobileNav');
+                const menuIcon = document.getElementById('menuIcon');
+                
+                mobileNav.classList.remove('active');
+                menuIcon.textContent = '☰';
+            }
+        });
+
+       
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Página do Manpuku carregada com sucesso!');
+            
+          
+            setTimeout(() => {
+                const botoes = document.querySelectorAll('.menu-btn');
+                botoes.forEach(botao => {
+                    const onclick = botao.getAttribute('onclick');
+                    if (onclick) {
+                        const match = onclick.match(/'([^']+)'/);
+                        if (match && match[1]) {
+                            atualizarBotaoFavorito(match[1]);
+                        }
+                    }
+                });
+            }, 100);
+        });
+        
+        function testarCarregamentoPratos() {
+            fetch('/teste-pratos')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Teste de pratos:', data);
+                    alert(`Total de pratos no banco: ${data.total}\nVeja o console para detalhes.`);
+                })
+                .catch(error => {
+                    console.error('Erro no teste:', error);
+                    alert('Erro ao testar: ' + error.message);
+                });
+        }
+    </script>
+</body>
+</html>

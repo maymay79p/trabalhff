@@ -1,0 +1,40 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Editar Funcionário</h1>
+<div>
+<a href="/funcionario/lst">Listar</a>
+<link rel="stylesheet" href="/site.css">
+</div>
+
+<div>
+    <form method="post">
+        <input type="hidden" name="id" value="<%=Funcionario._id%>">
+        
+        <label>Nome:</label>
+        <input type="text" name="nome" value="<%=Funcionario.nome%>" required><br>
+
+        <label>Cargo:</label>
+        <select name="cargo" required>
+            <option value="Garçom" <%= Funcionario.cargo === 'Garçom' ? 'selected' : '' %>>Garçom</option>
+            <option value="Cozinheiro" <%= Funcionario.cargo === 'Cozinheiro' ? 'selected' : '' %>>Cozinheiro</option>
+            <option value="Chef" <%= Funcionario.cargo === 'Chef' ? 'selected' : '' %>>Chef</option>
+            <option value="Atendente" <%= Funcionario.cargo === 'Atendente' ? 'selected' : '' %>>Atendente</option>
+            <option value="Gerente" <%= Funcionario.cargo === 'Gerente' ? 'selected' : '' %>>Gerente</option>
+            <option value="Auxiliar" <%= Funcionario.cargo === 'Auxiliar' ? 'selected' : '' %>>Auxiliar</option>
+        </select><br>
+
+        <label>Telefone:</label>
+        <input type="text" name="telefone" value="<%=Funcionario.telefone%>" required><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="<%=Funcionario.email%>" required><br>
+
+        <label>Data de Admissão:</label>
+        <input type="date" name="data_admissao" value="<%=Funcionario.data_admissao ? new Date(Funcionario.data_admissao).toISOString().split('T')[0] : ''%>" required><br>
+
+        <label>Salário:</label>
+        <input type="number" name="salario" step="0.01" min="0" value="<%=Funcionario.salario%>" required><br>
+
+        <button type="submit">Atualizar</button>
+    </form>
+</div>
+

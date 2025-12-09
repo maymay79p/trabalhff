@@ -1,0 +1,24 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Adicionar Cliente</h1>
+<div>
+<a href="/cliente/lst">Listar</a>
+<link rel="stylesheet" href="/site.css">
+</div>
+<div>
+    <form method="post">
+        <label>Nome:</label>
+        <input type="text" name="nome" required><br>
+        
+        <label>Telefone:</label>
+        <input type="text" name="telefone" required><br>
+        
+        <label>Email:</label>
+        <input type="email" name="email" required><br>
+        
+        <label>Endereço:</label>
+        <input type="text" name="endereco" required><br>
+        
+        <button type="submit">Cadastrar</button>
+    </form>
+</div>
+

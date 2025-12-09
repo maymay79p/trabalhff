@@ -1,0 +1,29 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Pedidos</h1>
+<div>
+    <a href="/pedido/add">+ Novo Pedido</a>
+    <link rel="stylesheet" href="/site.css">
+</div>
+<table>
+    <tr>
+        <td>Data do Pedido</td>
+        <td>Valor Total</td>
+        <td>Status</td>
+        <td>Forma de Pagamento</td>
+        <td>Ações</td>
+    </tr>
+    
+    <% for (const pedido of Pedidos) { %>
+    <tr>
+        <td><%= pedido.data_pedido ? new Date(pedido.data_pedido).toLocaleDateString('pt-BR') : '' %></td>
+        <td>R$ <%= parseFloat(pedido.valor_total).toFixed(2) %></td>
+        <td><%= pedido.status %></td>
+        <td><%= pedido.forma_pagamento %></td>
+        <td>
+            <a href="/pedido/edt/<%= pedido._id %>">Editar</a>
+            <a href="/pedido/del/<%= pedido._id %>">Excluir</a>
+        </td>
+    </tr>
+    <% } %>
+</table>
+

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Manpuku - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #D95204;
+            --secondary-color: #F27405;
+            --accent-color: #F2A444;
+            --dark-color: #B74A03;
+            --light-color: #FFF9F0;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Menu de Navegação */
+        .menu {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .menu ul {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .menu li {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .menu a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            gap: 8px;
+        }
+        
+        .menu a:hover, .menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-bottom: 3px solid var(--accent-color);
+        }
+        
+        .menu a i {
+            font-size: 1.2rem;
+        }
+        
+        /* Header da Home */
+        .home-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1562560471-cb5b5f96c1ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJlc3RhdXJhbnQlMjBpbnRlcmlvcnxlbnwxfHx8fDE3NjQxMzg4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .home-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .home-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Conteúdo Principal */
+        .main-content {
+            padding: 40px 0;
+
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .welcome-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .welcome-section p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .card h3 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .card-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .card-btn:hover {
+            background-color: var(--dark-color);
+        }
+        
+        /* Estatísticas */
+        .stats-section {
+            margin: 60px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        /* Atividades Recentes */
+        .activities-section {
+            margin: 60px 0;
+        }
+        
+        .activities-list {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .activity-item {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .activity-time {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .menu ul {
+                flex-direction: column;
+            }
+            
+            .menu li {
+                min-width: 100%;
+            }
+            
+            .home-header h1 {
+                font-size: 2rem;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="menu">
+            <ul>
+                <li><a href="/" class="active"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="/cliente/lst"><i class="fas fa-users"></i>Clientes</a></li>
+                <li><a href="/pedido/lst"><i class="fas fa-shopping-cart"></i>Pedidos</a></li>
+                <li><a href="/prato/lst"><i class="fas fa-utensils"></i>Pratos</a></li>
+                <li><a href="/funcionario/lst"><i class="fas fa-user-tie"></i>Funcionários</a></li>
+            </ul>
+        </nav>
+
+        <div class="home-header">
+            <h1>Sistema Manpuku</h1>
+            <p>Gerencie seu restaurante com eficiência e precisão</p>
+        </div>
+
+        <main class="main-content">
+            <section class="welcome-section">
+                <h2>Painel de Controle</h2>
+                <p>Gerencie todos os aspectos do restaurante Manpuku em um só lugar. Acompanhe pedidos, gerencie clientes, atualize o cardápio e muito mais.</p>
+            </section>
+            
+          
+            </div>
+        </main>
+        
+        <footer>
+            <p>Sistema Manpuku &copy; 2024 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>

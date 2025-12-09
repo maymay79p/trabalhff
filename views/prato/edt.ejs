@@ -1,0 +1,49 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Editar Prato</h1>
+<div>
+<a href="/prato/lst">Listar</a>
+<link rel="stylesheet" href="/site.css">
+</div>
+<div>
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="<%=Prato.id%>">
+        
+        <label>Nome do Prato:</label>
+        <input type="text" name="nome_prato" value="<%=Prato.nome_prato%>" required><br>
+        
+        <label>Descrição:</label>
+        <textarea name="descricao" rows="3" required><%=Prato.descricao%></textarea><br>
+        
+        <label>Preço:</label>
+        <input type="number" name="preco" step="0.01" min="0" value="<%=Prato.preco%>" required><br>
+        
+        <label>Categoria:</label>
+        <select name="categoria" required>
+            <option value="Entrada" <%= Prato.categoria === 'Entrada' ? 'selected' : '' %>>Entrada</option>
+            <option value="Prato Principal" <%= Prato.categoria === 'Prato Principal' ? 'selected' : '' %>>Prato Principal</option>
+            <option value="Sobremesa" <%= Prato.categoria === 'Sobremesa' ? 'selected' : '' %>>Sobremesa</option>
+            <option value="Bebida" <%= Prato.categoria === 'Bebida' ? 'selected' : '' %>>Bebida</option>
+            <option value="Acompanhamento" <%= Prato.categoria === 'Acompanhamento' ? 'selected' : '' %>>Acompanhamento</option>
+        </select><br>
+        
+        <label>Disponibilidade:</label>
+        <select name="disponibilidade" required>
+            <option value="Disponível" <%= Prato.disponibilidade === 'Disponível' ? 'selected' : '' %>>Disponível</option>
+            <option value="Indisponível" <%= Prato.disponibilidade === 'Indisponível' ? 'selected' : '' %>>Indisponível</option>
+            <option value="Esgotado" <%= Prato.disponibilidade === 'Esgotado' ? 'selected' : '' %>>Esgotado</option>
+        </select><br>
+
+        <label>Foto do Prato:</label>
+        <% if (Prato.foto) { %>
+            <div>
+                <img src="<%= Prato.foto %>" alt="<%= Prato.nome_prato %>" style="max-width: 100px; margin-bottom: 10px;">
+                <br>
+                <small>Foto atual</small>
+            </div>
+        <% } %>
+        <input type="file" name="foto" accept="image/*"><br>
+        <small>Deixe em branco para manter a foto atual</small><br>
+        
+        <button type="submit">Atualizar</button>
+    </form>
+</div>

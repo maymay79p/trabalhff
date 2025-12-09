@@ -1,0 +1,266 @@
+/* Estilos Gerais */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff0f5; /* Rosa bem clarinho */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+  
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: #800040;
+}
+  
+.container {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(199, 21, 133, 0.3);
+    width: 80%;
+    max-width: 900px;
+}
+  
+h1 {
+    text-align: center;
+    color: #c71585; /* rosa escuro */
+    margin-bottom: 20px;
+}
+
+h5 {
+    text-align: center;
+    color: #c71585; /* rosa escuro */
+    margin-bottom: 20px;
+}
+  
+/* Estilos do Menu de Navegação */
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+  
+.menu ul li a {
+    padding: 8px 12px;
+    background-color: #ffc0cb; /* rosa claro */
+    border-radius: 6px;
+    text-decoration: none;
+    color: #800040; /* vinho rosado */
+    font-weight: bold;
+}
+  
+.menu ul li a:hover {
+    background-color: #ff69b4; /* rosa médio */
+    color: white;
+}
+  
+/* Paleta de cores outonal */
+:root {
+    --outono-vermelho: #8B0000;      /* vermelho escuro outonal */
+    --outono-laranja: #D2691E;       /* chocolate/laranja queimado */
+    --outono-dourado: #B8860B;       /* dourado escuro */
+    --outono-marrom: #8B4513;        /* marrom saddle */
+    --outono-bege: #F5DEB3;          /* wheat (trigo) */
+    --outono-amarelo: #DAA520;       /* goldenrod */
+    --outono-verde: #556B2F;         /* verde oliva escuro */
+    --outono-terra: #A0522D;         /* sienna */
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+  
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--outono-vermelho); /* vermelho escuro outonal */
+    font-weight: bold;
+}
+  
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--outono-laranja); /* laranja queimado */
+    border-radius: 6px;
+    background-color: var(--outono-bege); /* fundo bege suave */
+    color: var(--outono-marrom); /* texto marrom */
+}
+  
+.form-group input:focus {
+    outline: none;
+    border-color: var(--outono-dourado); /* dourado no foco */
+    box-shadow: 0 0 0 2px rgba(218, 165, 32, 0.2); /* dourado com transparência */
+}
+  
+/* Estilos dos Botões */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-right: 8px;
+    margin-bottom: 5px;
+}
+  
+.btn {
+    background-color: var(--outono-laranja); /* laranja queimado */
+    color: white;
+}
+  
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(139, 69, 19, 0.2); /* sombra marrom */
+}
+  
+.btn.edit {
+    background-color: var(--outono-dourado); /* dourado */
+    color: white;
+}
+  
+.btn.add {
+    color: white;
+    background-color: var(--outono-vermelho); /* vermelho escuro */
+}
+  
+.btn.delete {
+    background-color: var(--outono-terra); /* sienna/terra */
+    color: white;
+}
+  
+.btn.cancelar {
+    background-color: var(--outono-verde); /* verde oliva */
+    color: white;
+}
+  
+/* Estilos da Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+  
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--outono-bege);
+}
+  
+table th {
+    background: linear-gradient(135deg, var(--outono-marrom), var(--outono-terra));
+    color: rgb(148, 77, 18);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+  
+table tr {
+    background-color: white;
+    transition: background-color 0.3s ease;
+}
+  
+table tr:nth-child(even) {
+    background-color: rgba(245, 222, 179, 0.1); /* bege muito suave */
+}
+  
+table tr:hover {
+    background-color: var(--outono-bege); /* bege no hover */
+}
+  
+table td {
+    color: var(--outono-marrom); /* texto marrom */
+    border-left: 1px solid var(--outono-bege);
+}
+
+table td:first-child {
+    border-left: none;
+}
+  
+.search {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.search input {
+    padding: 8px 15px;
+    border: 1px solid var(--outono-laranja);
+    border-radius: 20px;
+    width: 250px;
+    background-color: var(--outono-bege);
+    color: var(--outono-marrom);
+}
+
+.search input:focus {
+    outline: none;
+    border-color: var(--outono-dourado);
+    box-shadow: 0 0 0 2px rgba(218, 165, 32, 0.2);
+}
+
+/* Adicionais - Container e Cards */
+.container {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(139, 69, 19, 0.1);
+    border: 1px solid var(--outono-bege);
+}
+
+.card {
+    background: linear-gradient(to bottom right, white, var(--outono-bege));
+    border: 1px solid var(--outono-laranja);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0 5px;
+}
+
+.badge-success {
+    background-color: var(--outono-verde);
+    color: white;
+}
+
+.badge-warning {
+    background-color: var(--outono-dourado);
+    color: white;
+}
+
+.badge-danger {
+    background-color: var(--outono-vermelho);
+    color: white;
+}
+
+/* Link estilizado */
+a {
+    color: var(--outono-terra);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--outono-vermelho);
+    text-decoration: underline;
+}

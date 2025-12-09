@@ -1,0 +1,29 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Editar Cliente</h1>
+<div>
+<a href="/cliente/lst">Listar</a>
+<link rel="stylesheet" href="/site.css">
+</div>
+<div>
+    <form method="post">
+        <input type="hidden" name="id" value="<%=Cliente._id%>">
+        
+        <label>Nome:</label>
+        <input type="text" name="nome" value="<%=Cliente.nome%>" required><br>
+        
+        <label>Telefone:</label>
+        <input type="text" name="telefone" value="<%=Cliente.telefone%>" required><br>
+        
+        <label>Email:</label>
+        <input type="email" name="email" value="<%=Cliente.email%>" required><br>
+        
+        <label>Endereço:</label>
+        <input type="text" name="endereco" value="<%=Cliente.endereco%>" required><br>
+        
+        <label>Data de Cadastro:</label>
+        <input type="text" value="<%=Cliente.data_cadastro ? new Date(Cliente.data_cadastro).toLocaleDateString('pt-BR') : ''%>" disabled><br>
+        
+        <button type="submit">Atualizar</button>
+    </form>
+</div>
+

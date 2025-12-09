@@ -1,0 +1,39 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Funcionários</h1>
+<div>
+    <form method="post">
+        <input type="text" name="filtro" placeholder="Digite o nome do funcionário">
+        <button type="submit">Pesquisar</button>
+    </form>
+</div>
+<div>
+    <a href="/funcionario/add">+ Funcionário</a>
+    <link rel="stylesheet" href="/site.css">
+</div>
+<table>
+    <tr>
+        <td>Nome</td>
+        <td>Cargo</td>
+        <td>Telefone</td>
+        <td>Email</td>
+        <td>Data de Admissão</td>
+        <td>Salário</td>
+        <td>Ações</td>
+    </tr>
+    
+    <% for (const funcionario of Funcionarios) { %>
+    <tr>
+        <td><%= funcionario.nome %></td>
+        <td><%= funcionario.cargo %></td>
+        <td><%= funcionario.telefone %></td>
+        <td><%= funcionario.email %></td>
+        <td><%= funcionario.data_admissao ? new Date(funcionario.data_admissao).toLocaleDateString('pt-BR') : '' %></td>
+        <td>R$ <%= parseFloat(funcionario.salario).toFixed(2) %></td>
+        <td>
+            <a href="/funcionario/edt/<%= funcionario._id %>">Editar</a>
+            <a href="/funcionario/del/<%= funcionario._id %>">Excluir</a>
+        </td>
+    </tr>
+    <% } %>
+</table>
+

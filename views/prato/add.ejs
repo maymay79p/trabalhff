@@ -1,0 +1,43 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Adicionar Prato</h1>
+<div>
+<a href="/prato/lst">Listar</a>
+<link rel="stylesheet" href="/site.css">
+</div>
+<div>
+    <form method="post" enctype="multipart/form-data">
+        <label>Nome do Prato:</label>
+        <input type="text" name="nome_prato" required><br>
+        
+        <label>Descrição:</label>
+        <textarea name="descricao" rows="3" required></textarea><br>
+        
+        <label>Preço:</label>
+        <input type="number" name="preco" step="0.01" min="0" required><br>
+        
+        <label>Categoria:</label>
+        <select name="categoria" required>
+            <option value="">Selecione a categoria</option>
+            <option value="Entrada">Entrada</option>
+            <option value="Prato Principal">Prato Principal</option>
+            <option value="Sobremesa">Sobremesa</option>
+            <option value="Bebida">Bebida</option>
+            <option value="Acompanhamento">Acompanhamento</option>
+        </select><br>
+        
+        <label>Disponibilidade:</label>
+        <select name="disponibilidade" required>
+            <option value="">Selecione a disponibilidade</option>
+            <option value="Disponível">Disponível</option>
+            <option value="Indisponível">Indisponível</option>
+            <option value="Esgotado">Esgotado</option>
+        </select><br>
+
+        <label>Foto do Prato:</label>
+        <input type="file" name="foto" accept="image/*"><br>
+        <small>Apenas imagens - Máximo 5MB</small><br>
+        
+        <button type="submit">Cadastrar</button>
+    </form>
+</div>
+

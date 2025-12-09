@@ -1,0 +1,37 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Clientes</h1>
+<div>
+    <form method="post">
+        <input type="text" name="filtro" placeholder="Digite o nome do cliente">
+        <button type="submit">Pesquisar</button>
+        <link rel="stylesheet" href="/site.css">
+    </form>
+</div>
+<div>
+    <a href="/cliente/add">+ Novo Cliente</a>
+</div>
+<table>
+    <tr>
+        <td>Nome</td>
+        <td>Telefone</td>
+        <td>Email</td>
+        <td>Endereço</td>
+        <td>Data de Cadastro</td>
+        <td>Ações</td>
+    </tr>
+    
+    <% for (const cliente of Clientes) { %>
+    <tr>
+        <td><%= cliente.nome %></td>
+        <td><%= cliente.telefone %></td>
+        <td><%= cliente.email %></td>
+        <td><%= cliente.endereco %></td>
+        <td><%= cliente.data_cadastro ? new Date(cliente.data_cadastro).toLocaleDateString('pt-BR') : '' %></td>
+        <td>
+            <a href="/cliente/edt/<%= cliente._id %>">Editar</a>
+            <a href="/cliente/del/<%= cliente._id %>">Excluir</a>
+        </td>
+    </tr>
+    <% } %>
+</table>
+

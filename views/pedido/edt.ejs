@@ -1,0 +1,49 @@
+<%-include('../cabecalho.ejs')%>
+<h1>Editar Pedido</h1>
+<div>
+<a href="/pedido/lst">Listar</a>
+<link rel="stylesheet" href="/site.css">
+</div>
+<div>
+    <form method="post">
+        <input type="hidden" name="id" value="<%=Pedido._id%>">
+        
+        <label>Valor Total:</label>
+        <input type="number" name="valor_total" step="0.01" min="0" 
+               value="<%=Pedido.valor_total%>" required><br>
+        
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="Pendente" <%= Pedido.status === 'Pendente' ? 'selected' : '' %>>Pendente</option>
+            <option value="Processando" <%= Pedido.status === 'Processando' ? 'selected' : '' %>>Processando</option>
+            <option value="Enviado" <%= Pedido.status === 'Enviado' ? 'selected' : '' %>>Enviado</option>
+            <option value="Entregue" <%= Pedido.status === 'Entregue' ? 'selected' : '' %>>Entregue</option>
+            <option value="Cancelado" <%= Pedido.status === 'Cancelado' ? 'selected' : '' %>>Cancelado</option>
+        </select><br>
+        
+        <label>Forma de Pagamento:</label>
+        <select name="forma_pagamento" required>
+            <option value="Cartão de Crédito" <%= Pedido.forma_pagamento === 'Cartão de Crédito' ? 'selected' : '' %>>Cartão de Crédito</option>
+            <option value="Cartão de Débito" <%= Pedido.forma_pagamento === 'Cartão de Débito' ? 'selected' : '' %>>Cartão de Débito</option>
+            <option value="Boleto" <%= Pedido.forma_pagamento === 'Boleto' ? 'selected' : '' %>>Boleto</option>
+            <option value="PIX" <%= Pedido.forma_pagamento === 'PIX' ? 'selected' : '' %>>PIX</option>
+            <option value="Dinheiro" <%= Pedido.forma_pagamento === 'Dinheiro' ? 'selected' : '' %>>Dinheiro</option>
+        </select><br>
+        
+        <label>ID do Cliente:</label>
+        <input type="number" name="id_cliente" min="1" 
+               value="<%=Pedido.id_cliente%>" required><br>
+        
+        <label>ID do Funcionário:</label>
+        <input type="number" name="id_funcionario" min="1" 
+               value="<%=Pedido.id_funcionario%>" required><br>
+        
+        <label>Data do Pedido:</label>
+        <input type="text" 
+               value="<%=Pedido.data_pedido ? new Date(Pedido.data_pedido).toLocaleDateString('pt-BR') : ''%>" 
+               disabled><br>
+        
+        <button type="submit">Atualizar</button>
+    </form>
+</div>
+

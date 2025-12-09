@@ -1,0 +1,67 @@
+<%-include('../cabecalho.ejs')%>
+<style>
+    .foto-prato {
+        max-width: 60px;
+        height: auto;
+        border-radius: 5px;
+        object-fit: cover;
+    }
+    .sem-foto {
+        width: 60px;
+        height: 40px;
+        background-color: #f0f0f0;
+        border: 1px dashed #ccc;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+        font-size: 10px;
+        text-align: center;
+    }
+</style>
+
+<h1>Pratos</h1>
+<div>
+    <form method="post">
+        <input type="text" name="filtro" placeholder="Digite o nome do prato">
+        <button type="submit">Pesquisar</button>
+        <link rel="stylesheet" href="/site.css">
+    </form>
+</div>
+<div>
+    <a href="/prato/add">+ Prato</a>
+</div>
+<table>
+    <tr>
+        <td> Foto </td>
+        <td> Nome do Prato </td>
+        <td> Descrição </td>
+        <td> Preço </td>
+        <td> Categoria </td>
+        <td> Disponibilidade </td>
+        <td> Ações </td>
+    </tr>
+    
+    <% for (const prato of Pratos) { %>
+    <tr>
+        <td>
+            <% if (prato.foto) { %>
+                <img src="<%= prato.foto %>" alt="<%= prato.nome_prato %>" class="foto-prato">
+            <% } else { %>
+                <div class="sem-foto">Sem foto</div>
+            <% } %>
+        </td>
+        <td><%= prato.nome_prato %></td>
+        <td><%= prato.descricao %></td>
+        <td>R$ <%= parseFloat(prato.preco).toFixed(2) %></td>
+        <td><%= prato.categoria %></td>
+        <td><%= prato.disponibilidade %></td>
+        <td>
+            <a href="/prato/edt/<%= prato.id %>">Editar</a>
+            <a href="/prato/del/<%= prato.id %>" onclick="return confirm('Tem certeza que deseja excluir este prato?');">Excluir</a>
+        </td>
+    </tr>
+    <% } %>
+</table>
+
