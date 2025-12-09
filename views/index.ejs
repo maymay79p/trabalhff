@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manpuku - Marina</title>
+    <title>Manpuku - Restaurante</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-          :root {
+           :root {
             --primary-color: #D95204;
             --secondary-color: #F27405;
             --accent-color: #F2A444;
@@ -518,13 +518,11 @@
                     <a href="/prato/lst" class="nav-link">Administrativo</a>
                 </nav>
 
-                <!-- Mobile Menu Button -->
                 <button class="mobile-menu-btn" onclick="toggleMenu()">
                     <span class="menu-icon" id="menuIcon">☰</span>
                 </button>
             </div>
 
-            <!-- Mobile Navigation -->
             <nav class="mobile-nav" id="mobileNav">
                 <button onclick="scrollToSection('hero')" class="nav-link">Início</button>
                 <button onclick="scrollToSection('cardapio')" class="nav-link">Cardápio</button>
@@ -544,7 +542,7 @@
         </div>
     </section>
 
-    <!-- Menu Section - CORRIGIDA -->
+    <!-- Menu Section -->
     <section id="cardapio" class="menu-section">
         <div class="container">
             <div class="section-header">
@@ -556,67 +554,16 @@
                 </p>
             </div>
 
-
             <div id="menu-grid" class="menu-grid">
-                <% if (pratos && pratos.length > 0) { %>
-                    <% const pratosDisponiveis = pratos.filter(p => p.disponibilidade === 'Disponível'); %>
-
-                    <% if (pratosDisponiveis.length > 0) { %>
-                        <% pratosDisponiveis.forEach(function(prato) { %>
-                            <div class="menu-card">
-                                <div class="menu-image-wrapper">
-                                    <img src="<%= prato.foto || 'https://images.unsplash.com/photo-1697652974652-a2336106043b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJhbWVuJTIwYm93bHxlbnwxfHx8fDE3NjQyMDQ1ODR8MA&ixlib=rb-4.1.0&q=80&w=1080' %>" 
-                                         alt="<%= prato.nome_prato %>" 
-                                         class="menu-image"
-                                         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1697652974652-a2336106043b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJhbWVuJTIwYm93bHxlbnwxfHx8fDE3NjQyMDQ1ODR8MA&ixlib=rb-4.1.0&q=80&w=1080'">
-                                    <span class="menu-category"><%= prato.categoria %></span>
-                                </div>
-                                <div class="menu-content">
-                                    <h3>
-                                        <%= prato.nome_prato %>
-                                        <span class="disponibilidade-badge disponivel">DISPONÍVEL</span>
-                                    </h3>
-                                    <p><%= prato.descricao %></p>
-                                    <div class="menu-footer">
-                                        <span class="menu-price">R$ <%= parseFloat(prato.preco).toFixed(2).replace('.', ',') %></span>
-                                        <button class="menu-btn" onclick="favoritarPrato('<%= prato._id %>', '<%= prato.nome_prato %>')">❤️</button>
-                                    </div>
-                                </div>
-                            </div>
-                        <% }); %>
-                    <% } else { %>
-                        <div class="empty-state">
-                            <i class="fas fa-clock"></i>
-                            <h3>Cardápio em manutenção</h3>
-                            <p>No momento, todos os nossos pratos estão em preparação. Volte em breve!</p>
-                            <p><small><i class="fas fa-info-circle"></i> Total de pratos cadastrados: <%= pratos.length %></small></p>
-                        </div>
-                    <% } %>
-                <% } else { %> 
-    
-                    <div class="empty-state">
-                        <i class="fas fa-utensils"></i>
-                        <h3>Nenhum prato cadastrado ainda</h3>
-                        <p>Os pratos serão exibidos aqui assim que forem cadastrados na área administrativa.</p>
-                        <a href="/prato/add" style="margin-top: 20px; display: inline-block; background-color: #D95204; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">
-                        </a>
-                    </div>
-                <% } %>
-            </div>
-            
-    
-            <% if (pratos && pratos.length > 0) { %>
-                <div style="margin-top: 30px; padding: 15px; background-color: #f5f5f5; border-radius: 5px; font-size: 12px; color: #666;">
-                    <strong>Informações de Debug:</strong><br>
-                    Total de pratos no banco: <strong><%= pratos.length %></strong><br>
-                    Pratos disponíveis: <strong><%= pratos.filter(p => p.disponibilidade === 'Disponível').length %></strong><br>
-                    Última atualização: <%= new Date().toLocaleString() %>
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Carregando cardápio...</p>
                 </div>
-            <% } %>
+            </div>
         </div>
     </section>
 
- 
+    <!-- Suppliers Section -->
     <section id="fornecedores" class="suppliers-section">
         <div class="container">
             <div class="section-header">
@@ -744,7 +691,7 @@
     </footer>
 
     <script>
-    
+        // Funções básicas de navegação
         function scrollToSection(sectionId) {
             const element = document.getElementById(sectionId);
             if (element) {
@@ -761,7 +708,6 @@
             
             mobileNav.classList.toggle('active');
             
-        
             if (menuIcon.textContent === '☰') {
                 menuIcon.textContent = '✕';
             } else {
@@ -769,91 +715,117 @@
             }
         }
 
+        // Função para carregar pratos da API
+        async function carregarPratos() {
+            const menuGrid = document.getElementById('menu-grid');
+            
+            try {
+                console.log('Carregando pratos...');
+                const response = await fetch('/api/pratos');
+                
+                if (!response.ok) {
+                    throw new Error(`Erro: ${response.status}`);
+                }
+                
+                const pratos = await response.json();
+                console.log('Pratos recebidos:', pratos);
+                
+                if (pratos && pratos.length > 0) {
+                    let html = '';
+                    
+                    pratos.forEach(prato => {
+                        const imagemUrl = prato.foto || 'https://images.unsplash.com/photo-1697652974652-a2336106043b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJhbWVuJTIwYm93bHxlbnwxfHx8fDE3NjQyMDQ1ODR8MA&ixlib=rb-4.1.0&q=80&w=1080';
+                        const precoFormatado = parseFloat(prato.preco || 0).toFixed(2).replace('.', ',');
+                        const nomeSeguro = (prato.nome_prato || '').replace(/'/g, "\\'");
+                        const pratoId = prato.id || prato._id || '';
+                        
+                        html += `
+                            <div class="menu-card">
+                                <div class="menu-image-wrapper">
+                                    <img src="${imagemUrl}" 
+                                         alt="${prato.nome_prato || 'Prato'}" 
+                                         class="menu-image"
+                                         onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1697652974652-a2336106043b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxqYXBhbmVzZSUyMHJhbWVuJTIwYm93bHxlbnwxfHx8fDE3NjQyMDQ1ODR8MA&ixlib=rb-4.1.0&q=80&w=1080'">
+                                    <span class="menu-category">${prato.categoria || 'Principal'}</span>
+                                </div>
+                                <div class="menu-content">
+                                    <h3>
+                                        ${prato.nome_prato || 'Prato'}
+                                        <span class="disponibilidade-badge disponivel">DISPONÍVEL</span>
+                                    </h3>
+                                    <p>${prato.descricao || 'Prato delicioso'}</p>
+                                    <div class="menu-footer">
+                                        <span class="menu-price">R$ ${precoFormatado}</span>
+                                        <button class="menu-btn" onclick="favoritarPrato('${pratoId}', '${nomeSeguro}')">❤️</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    menuGrid.innerHTML = html;
+                    
+                } else {
+                    menuGrid.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-utensils"></i>
+                            <h3>Nenhum prato disponível</h3>
+                            <p>Adicione pratos na área administrativa.</p>
+                            <a href="/prato/add" style="color: #D95204;">Adicionar pratos</a>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                console.error('Erro:', error);
+                
+                menuGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Erro ao carregar cardápio</h3>
+                        <p>${error.message}</p>
+                        <button onclick="carregarPratos()" style="margin-top: 15px; background-color: #D95204; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                            Tentar novamente
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Função para favoritar
         function favoritarPrato(id, nome) {
             try {
-    
                 let favoritos = JSON.parse(localStorage.getItem('manpuku_favoritos')) || [];
-                
-
                 const index = favoritos.findIndex(fav => fav.id === id);
                 
                 if (index === -1) {
-    
-                    favoritos.push({ id: id, nome: nome, data: new Date().toISOString() });
+                    favoritos.push({ id: id, nome: nome });
                     localStorage.setItem('manpuku_favoritos', JSON.stringify(favoritos));
-                    alert(`"${nome}" foi adicionado aos favoritos! ❤️`);
+                    alert(`"${nome}" favoritado! ❤️`);
                 } else {
-                    // Remover dos favoritos
                     favoritos.splice(index, 1);
                     localStorage.setItem('manpuku_favoritos', JSON.stringify(favoritos));
-                    alert(`"${nome}" foi removido dos favoritos.`);
+                    alert(`"${nome}" removido dos favoritos.`);
                 }
-           
-                atualizarBotaoFavorito(id);
-                
             } catch (error) {
-                console.error('Erro ao favoritar prato:', error);
-                alert('Erro ao favoritar prato. Tente novamente.');
+                console.error('Erro:', error);
             }
         }
 
-        function atualizarBotaoFavorito(id) {
-            const favoritos = JSON.parse(localStorage.getItem('manpuku_favoritos')) || [];
-            const estaFavoritado = favoritos.some(fav => fav.id === id);
-            
-            const botao = document.querySelector(`button[onclick*="${id}"]`);
-            if (botao) {
-                if (estaFavoritado) {
-                    botao.innerHTML = '❤️ Favorito';
-                    botao.style.backgroundColor = '#B74A03';
-                } else {
-                    botao.innerHTML = '❤️';
-                    botao.style.backgroundColor = '#D95204';
-                }
-            }
-        }
-
-        window.addEventListener('resize', function() {
-            if (window.innerWidth > 768) {
-                const mobileNav = document.getElementById('mobileNav');
-                const menuIcon = document.getElementById('menuIcon');
-                
-                mobileNav.classList.remove('active');
-                menuIcon.textContent = '☰';
-            }
-        });
-
-       
+        // Carregar pratos quando a página abre
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('Página do Manpuku carregada com sucesso!');
+            carregarPratos();
             
-          
-            setTimeout(() => {
-                const botoes = document.querySelectorAll('.menu-btn');
-                botoes.forEach(botao => {
-                    const onclick = botao.getAttribute('onclick');
-                    if (onclick) {
-                        const match = onclick.match(/'([^']+)'/);
-                        if (match && match[1]) {
-                            atualizarBotaoFavorito(match[1]);
-                        }
-                    }
-                });
-            }, 100);
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    const mobileNav = document.getElementById('mobileNav');
+                    const menuIcon = document.getElementById('menuIcon');
+                    
+                    mobileNav.classList.remove('active');
+                    menuIcon.textContent = '☰';
+                }
+            });
         });
-        
-        function testarCarregamentoPratos() {
-            fetch('/teste-pratos')
-                .then(response => response.json())
-                .then(data => {
-                    console.log('Teste de pratos:', data);
-                    alert(`Total de pratos no banco: ${data.total}\nVeja o console para detalhes.`);
-                })
-                .catch(error => {
-                    console.error('Erro no teste:', error);
-                    alert('Erro ao testar: ' + error.message);
-                });
-        }
     </script>
 </body>
 </html>
